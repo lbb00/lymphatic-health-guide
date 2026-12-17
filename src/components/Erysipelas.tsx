@@ -1,5 +1,8 @@
 import { Callout, Section } from './ui'
 import Citation from './Citation'
+import AntibioticProphylaxis from './AntibioticProphylaxis'
+import AcuteCompressionGuidance from './AcuteCompressionGuidance'
+import AntibioticCourseGuidance from './AntibioticCourseGuidance'
 
 const redFlags = [
   '寒战、高热或全身不适明显',
@@ -16,10 +19,6 @@ const prevention = [
   {
     title: '减少皮肤破损',
     text: '皮肤裂口、擦伤或蚊虫叮咬都可能成为细菌进入皮肤的入口；保持皮肤清洁，出现伤口后及时处理并留意变化。',
-  },
-  {
-    title: '抗生素预防（需医生评估）',
-    text: '不同指南的考虑门槛不完全相同。NICE 建议：过去 12 个月内至少两次、且曾住院治疗或接受专科指导的成人，可由专科医生共同评估是否试用预防性抗生素；若采用，青霉素 V 250 mg 每日两次，并至少每 6 个月复核。',
   },
   {
     title: '控制水肿',
@@ -72,16 +71,12 @@ export default function Erysipelas() {
             <li>
               <strong>尽早就医。</strong>医生会判断是否需要抗生素治疗。<Citation href="https://www.nice.org.uk/guidance/NG141/chapter/recommendations">NICE</Citation>
               常用青霉素类药物，具体由医生决定；请按医嘱完成疗程，症状缓解后不要自行停药。治疗期间症状加重应及时再就医；使用抗生素 48 小时后仍无改善，也应联系医生复评。<Citation href="https://www.lymphoedema.org/wp-content/uploads/2025/09/management_cellulitis.pdf">BLS/LSN 2025</Citation>
+              <AntibioticCourseGuidance language="zh" />
             </li>
             <li>
               <strong>休息并抬高患肢。</strong><Citation href="https://www.nhs.uk/conditions/cellulitis/">NHS 建议抬高患处减轻肿胀</Citation>
             </li>
-            <li>
-              <strong>压力治疗按疼痛和耐受情况调整。</strong>英国 NHS 建议感染好转前暂停压力袜；BLS 2025 指南建议，若穿戴会疼痛可暂时取下，待能耐受时尽早恢复。澳新 ALA 2026 文件认为急性感染期间，在可耐受且由受训人员安全实施时可考虑继续压力治疗。请联系医生或淋巴水肿治疗团队决定是否暂停及何时恢复。
-              <Citation href="https://www.nhs.uk/conditions/cellulitis/">NHS 英国建议</Citation>
-              <Citation href="https://www.lymphoedema.org/wp-content/uploads/2025/09/management_cellulitis.pdf">BLS/LSN 2025（英国）</Citation>
-              <Citation href="https://www.lymphoedema.org.au/public/7/files/ALA_Cellulitis_Position_Paper_2026.pdf">ALA 2026（澳新）</Citation>
-            </li>
+            <li><strong>压力治疗</strong><AcuteCompressionGuidance language="zh" /></li>
             <li>
               <strong>记录这次发作。</strong>记下日期、症状、治疗和恢复情况，供医生评估是否需要预防用药。<Citation href="https://www.nice.org.uk/guidance/NG141/chapter/recommendations">NICE</Citation>
             </li>
@@ -92,7 +87,7 @@ export default function Erysipelas() {
         </div>
       </div>
 
-      <div className="grid grid-4 mt-lg">
+      <div className="grid grid-3 mt-lg">
         {prevention.map((p) => (
           <div className="mini-card" key={p.title}>
             <h4>{p.title}</h4>
@@ -100,12 +95,7 @@ export default function Erysipelas() {
           </div>
         ))}
       </div>
-
-      <Callout kind="info" title="用药原则">
-        本页提到的抗生素方案仅用于帮助你理解「有哪些选项」，不是处方建议。
-        是否启动预防、用什么药、用多久，必须由医生根据发作频率、过敏史、肝肾功能与当地耐药情况综合决定；
-        长期用药者还需要定期随访评估。<Citation href="https://www.nice.org.uk/guidance/NG141/chapter/recommendations">NICE 建议</Citation>
-      </Callout>
+      <AntibioticProphylaxis lang="zh" />
     </Section>
   )
 }

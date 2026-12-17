@@ -1,0 +1,11 @@
+.antibiotic-course { margin-block: 1rem 1.25rem; }
+.antibiotic-course__tabs { display: flex; flex-wrap: wrap; gap: .35rem; border-bottom: 1px solid var(--line, #d7dfe0); }
+.antibiotic-course__tabs [role="tab"] { appearance: none; border: 0; border-bottom: 2px solid transparent; background: transparent; color: inherit; cursor: pointer; padding: .65rem .85rem; font: inherit; }
+.antibiotic-course__tabs [role="tab"][aria-selected="true"] { border-bottom-color: var(--teal, #16796f); color: var(--teal, #16796f); }
+.antibiotic-course__tabs [role="tab"]:focus-visible, .antibiotic-course__panel:focus-visible { outline: 2px solid var(--teal, #16796f); outline-offset: 2px; }
+.antibiotic-course__panel { padding-top: .75rem; }
+.antibiotic-course__panel h4 { margin: 0 0 .5rem; }
+.antibiotic-course__panel p { margin-block: .5rem; }
+.antibiotic-course__scope { color: var(--muted, #5c696b); font-size: .94em; }
+.antibiotic-course__note { margin-block: .8rem 0; padding-left: .75rem; border-left: 2px solid var(--teal, #16796f); font-size: .94em; }
+@media (max-width: 540px) { .antibiotic-course__tabs { display: grid; grid-template-columns: 1fr; } .antibiotic-course__tabs [role="tab"] { text-align: left; padding-inline: .35rem; font-size: .92rem; } }

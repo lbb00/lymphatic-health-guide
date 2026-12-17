@@ -1,0 +1,10 @@
+.acute-compression { margin-block: .75rem; }
+.acute-compression__tabs { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--line, #d7dfe0); }
+.acute-compression__tabs [role="tab"] { appearance: none; border: 0; border-bottom: 2px solid transparent; background: transparent; color: inherit; cursor: pointer; font: inherit; padding: .6rem .75rem; }
+.acute-compression__tabs [role="tab"][aria-selected="true"] { border-bottom-color: var(--teal, #16796f); color: var(--teal, #16796f); }
+.acute-compression__tabs [role="tab"]:focus-visible, .acute-compression__panel:focus-visible { outline: 2px solid var(--teal, #16796f); outline-offset: 2px; }
+.acute-compression__panel { padding-top: .7rem; }
+.acute-compression__panel h4 { margin: 0 0 .45rem; }
+.acute-compression__panel p { margin: 0 0 .55rem; }
+.acute-compression__boundary { border-top: 1px solid var(--line, #d7dfe0); font-size: .94em; margin: .75rem 0 0; padding-top: .65rem; }
+@media (max-width: 540px) { .acute-compression__tabs { display: grid; grid-template-columns: 1fr 1fr; } .acute-compression__tabs [role="tab"] { padding-inline: .35rem; font-size: .9rem; } }
