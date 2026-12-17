@@ -25,9 +25,11 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [treatmentsOpen, setTreatmentsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { locale, setLocale } = useLocale()
+  const { locale } = useLocale()
   const en = locale === 'en'
-  const currentPath = ('/' + window.location.pathname.slice(import.meta.env.BASE_URL.length)).replace(/\/+$/, '') || '/'
+  const relativePath = window.location.pathname.slice(import.meta.env.BASE_URL.length)
+  const currentPath = ('/' + relativePath.replace(/^en\//, '')).replace(/\/+$/, '') || '/'
+  const localizedPath = (href: string, nextLocale: 'zh-CN' | 'en' = locale) => sitePath(href, nextLocale)
   const home = currentPath === '/'
   const treatmentPage = treatmentLinks.some(([href]) => href.replace(/\/+$/, '') === currentPath)
   const treatmentTabs = useRef<HTMLElement>(null)
@@ -82,7 +84,7 @@ export default function Header() {
       }}
     >
       <div className="masthead nav-header__masthead">
-        <a className="brand nav-header__brand" href={sitePath('/#top')} onClick={closeMenus}>
+        <a className="brand nav-header__brand" href={localizedPath('/#top')} onClick={closeMenus}>
           <svg viewBox="0 0 40 40" width="29" height="29" aria-hidden="true"><path d="M20 3 35 12V28L20 37 5 28V12Z M5 12 20 21 35 12 M20 21V37" stroke="currentColor" fill="none" strokeWidth="1.6"/>{[[5,12],[35,12],[20,21],[20,36]].map(([x,y]) => <circle key={x + '-' + y} cx={x} cy={y} r="3.6" fill="currentColor"/>)}</svg>
           {en ? 'Lymph guide' : '淋巴科普'}
         </a>
@@ -97,7 +99,7 @@ export default function Header() {
               onFocus={e => { if (e.target.matches(':focus-visible')) setTreatmentsOpen(true) }}
               onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setTreatmentsOpen(false) }}
             >
-              <a href={sitePath(href)} aria-current={isCurrent(href) ? 'page' : undefined} onClick={closeMenus}>{en ? english : zh}</a>
+              <a href={localizedPath(href)} aria-current={isCurrent(href) ? 'page' : undefined} onClick={closeMenus}>{en ? english : zh}</a>
               <button
                 ref={treatmentToggle}
                 className="nav-header__submenu-toggle"
@@ -111,7 +113,7 @@ export default function Header() {
                 {treatmentLinks.map(([itemHref, itemZh, itemEn], index) => {
                   const Icon = [ClipboardList, Layers, HandHeart, GitBranch, Network][index]
                   const current = itemHref.replace(/\/+$/, '') === currentPath
-                  return <a href={sitePath(itemHref)} key={itemHref} aria-current={current ? 'page' : undefined} onClick={closeMenus}>
+                  return <a href={localizedPath(itemHref)} key={itemHref} aria-current={current ? 'page' : undefined} onClick={closeMenus}>
                     <Icon className="nav-header__submenu-icon" size={17} strokeWidth={1.7} aria-hidden="true" />
                     <span>{en ? itemEn : itemZh}</span>
                     {current && <Check className="nav-header__submenu-check" size={16} strokeWidth={2} aria-hidden="true" />}
@@ -120,10 +122,10 @@ export default function Header() {
               </nav>
             </div>
           ) : (
-            <a key={href} href={sitePath(href)} aria-current={isCurrent(href) ? 'page' : undefined} onClick={closeMenus}>{en ? english : zh}</a>
+            <a key={href} href={localizedPath(href)} aria-current={isCurrent(href) ? 'page' : undefined} onClick={closeMenus}>{en ? english : zh}</a>
           ))}
         </nav>
-        <label className="language-select nav-header__language"><span className="sr-only">{en ? 'Language' : '语言'}</span><select aria-label={en ? 'Language' : '语言'} value={locale} onChange={e => setLocale(e.target.value === 'en' ? 'en' : 'zh-CN')}><option value="zh-CN">中文</option><option value="en">English</option></select></label>
+        <label className="language-select nav-header__language"><span className="sr-only">{en ? 'Language' : '语言'}</span><select aria-label={en ? 'Language' : '语言'} value={locale} onChange={e => { const nextLocale = e.target.value === 'en' ? 'en' : 'zh-CN'; const hash = window.location.hash; window.location.assign(localizedPath(currentPath === '/' ? '/' : currentPath + '/', nextLocale) + hash) }}><option value="zh-CN">中文</option><option value="en">English</option></select></label>
         <button ref={menuButton} className="menu nav-header__menu" aria-label={en ? 'Chapter menu' : '章节菜单'} aria-controls="chapters" aria-expanded={open} onClick={() => { setOpen(!open); setTreatmentsOpen(false) }}>{open ? <X size={17} aria-hidden="true" /> : <MenuIcon size={17} aria-hidden="true" />}<span>{open ? (en ? 'Close' : '关闭') : (en ? 'Menu' : '目录')}</span></button>
       </div>
       {treatmentPage && <nav
@@ -132,7 +134,7 @@ export default function Header() {
         aria-label={en ? 'Treatment methods' : '治疗手段'}
         onFocus={event => revealTreatmentTab(event.currentTarget, event.target)}
       >
-        {treatmentLinks.map(([href, zh, english]) => <a href={sitePath(href)} key={href} aria-current={href.replace(/\/+$/, '') === currentPath ? 'page' : undefined}>{en ? english : zh}</a>)}
+        {treatmentLinks.map(([href, zh, english]) => <a href={localizedPath(href)} key={href} aria-current={href.replace(/\/+$/, '') === currentPath ? 'page' : undefined}>{en ? english : zh}</a>)}
       </nav>}
     </header>
   )

@@ -1,3 +1,4 @@
+import { sitePath } from '../sitePath'
 import { Callout, Section } from './ui'
 import CdtEvidence from './CdtEvidence'
 import CompressionStandards from './CompressionStandards'
@@ -77,7 +78,7 @@ export default function CDT() {
             <span className="cdt-num">{c.num}</span>
             <h4>{c.title}</h4>
             <p>{c.text} <a href={c.source} target="_blank" rel="noreferrer">{c.sourceLabel}</a></p>
-            {c.num === '01' && <a href={`${import.meta.env.BASE_URL}manual-drainage/`}>手法引流与自我护理教程 →</a>}
+            {c.num === '01' && <a href={sitePath('/manual-drainage/')}>手法引流与自我护理教程 →</a>}
           </div>
         ))}
       </div>

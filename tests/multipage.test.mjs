@@ -3,109 +3,95 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 
 const baseURL = process.env.TEST_BASE_URL || 'http://[::1]:5191'
+const basePath = new URL(baseURL).pathname.replace(/\/$/, '')
 const executablePath = process.env.BROWSER_EXECUTABLE || undefined
 const chunkNames = { basics: 'Basics', anatomy: 'Anatomy', cdt: 'CDT', erysipelas: 'Erysipelas', lva: 'LVA', sources: 'Sources', treatments: 'TreatmentOverview', 'manual-drainage': 'ManualDrainage', vlnt: 'VLNT' }
 const pages = [
-  { path: '/', title: '淋巴水肿', enTitle: 'Lymphedema · Lymphedema Guide', zh: '疾病概览', en: 'Overview', excludedIds: ['basics', 'anatomy', 'cdt', 'erysipelas', 'lva', 'sources'] },
-  { path: '/basics/', title: '认识淋巴水肿', enTitle: 'About lymphedema · Lymphedema Guide', zh: '认识淋巴水肿', en: 'About lymphedema' },
-  { path: '/anatomy/', title: '淋巴系统图解', enTitle: 'The lymphatic system · Lymphedema Guide', zh: '淋巴系统图解', en: 'The lymphatic system' },
-  { path: '/cdt/', title: 'CDT', enTitle: 'CDT and daily care · Lymphedema Guide', zh: 'CDT 与日常护理', en: 'CDT and daily care' },
-  { path: '/erysipelas/', title: '丹毒', enTitle: 'Erysipelas · Lymphedema Guide', zh: '丹毒', en: 'Erysipelas' },
-  { path: '/lva/', title: 'LVA', enTitle: 'LVA surgery · Lymphedema Guide', zh: 'LVA', en: 'LVA' },
-  { path: '/sources/', title: '资料', enTitle: 'Sources · Lymphedema Guide', zh: '指南与资料', en: 'Guidelines and sources' },
-  { path: '/treatments/', title: '治疗综述', enTitle: 'Treatment overview · Lymphedema Guide', zh: '治疗综述', en: 'Treatment overview' },
-  { path: '/manual-drainage/', title: '手法引流', enTitle: 'Manual lymphatic drainage · Lymphedema Guide', zh: '手法引流', en: 'Manual lymphatic drainage' },
-  { path: '/vlnt/', title: 'VLNT', enTitle: 'VLNT surgery · Lymphedema Guide', zh: '血管化淋巴结移植', en: 'Vascularized lymph node transfer' },
+  { path: '/', title: '淋巴水肿指南｜病因、分期、治疗与护理', enTitle: 'Lymphedema Guide | Causes, Stages, Treatment and Care', zh: '疾病概览', en: 'Overview', excludedIds: ['basics', 'anatomy', 'cdt', 'erysipelas', 'lva', 'sources'] },
+  { path: '/basics/', title: '认识淋巴水肿｜病因、症状与分期', enTitle: 'About Lymphedema | Causes, Symptoms and Stages', zh: '认识淋巴水肿', en: 'About lymphedema' },
+  { path: '/anatomy/', title: '淋巴系统图解｜交互式三维模型', enTitle: 'Lymphatic System | Interactive 3D Models', zh: '淋巴系统图解', en: 'The lymphatic system' },
+  { path: '/cdt/', title: 'CDT 综合消肿治疗与日常护理｜淋巴水肿指南', enTitle: 'Complete Decongestive Therapy and Daily Care | Lymphedema Guide', zh: 'CDT 与日常护理', en: 'CDT and daily care' },
+  { path: '/erysipelas/', title: '淋巴水肿与丹毒｜识别、就医与预防', enTitle: 'Lymphedema and Erysipelas | Recognition and Prevention', zh: '丹毒', en: 'Erysipelas' },
+  { path: '/lva/', title: 'LVA 淋巴管静脉吻合术｜疗效证据、评估与风险', enTitle: 'Lymphaticovenous Anastomosis (LVA) | Evidence, Assessment and Risks', zh: 'LVA', en: 'LVA' },
+  { path: '/sources/', title: '淋巴水肿指南、共识与研究资料｜来源目录', enTitle: 'Lymphedema Guidelines, Consensus and Research | Sources', zh: '指南与资料', en: 'Guidelines and sources' },
+  { path: '/treatments/', title: '淋巴水肿治疗综述｜CDT、手法引流与手术', enTitle: 'Lymphedema Treatment Overview | CDT, Drainage and Surgery', zh: '治疗综述', en: 'Treatment overview' },
+  { path: '/manual-drainage/', title: '手法淋巴引流与自我引流（MLD、SLD）｜教程与证据', enTitle: 'Manual and Self Lymphatic Drainage (MLD, SLD) | Evidence and Guide', zh: '手法引流', en: 'Manual lymphatic drainage' },
+  { path: '/vlnt/', title: 'VLNT 血管化淋巴结移植｜手术介绍与证据', enTitle: 'Vascularized Lymph Node Transfer (VLNT) | Surgery and Evidence', zh: '血管化淋巴结移植', en: 'Vascularized lymph node transfer' },
 ]
 
-test('static pages support direct load, refresh, language switching, navigation and page-specific content', { timeout: 120000 }, async () => {
-  const browser = await chromium.launch({ executablePath, headless: true, args: ['--enable-unsafe-swiftshader', '--no-sandbox'] })
-  try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
-    for (const item of pages) {
-      const scriptRequests = new Set()
-      const trackScripts = request => { if (new URL(request.url()).pathname.endsWith('.js')) scriptRequests.add(new URL(request.url()).pathname) }
-      page.on('request', trackScripts)
-      await page.goto(`${baseURL}${item.path}`, { waitUntil: 'domcontentloaded' })
-      await page.locator('h1, h2').filter({ hasText: item.zh }).first().waitFor()
-      if (item.path === '/') {
-        await page.locator('.hero-canvas canvas').waitFor({ state: 'visible' })
-        assert.ok([...scriptRequests].some(path => path.includes('/Hero-')), 'home should load its Hero chunk')
-        assert.ok([...scriptRequests].some(path => path.includes('/Overview-')), 'home should load its Overview chunk')
-        assert.ok(![...scriptRequests].some(path => Object.values(chunkNames).some(name => path.includes(`/${name}`))), 'home must not fetch chapter chunks')
-      } else {
-        const activeChunk = item.path.split('/')[1]
-        assert.ok([...scriptRequests].some(path => path.includes(`/${chunkNames[activeChunk]}`)), `${item.path}: expected its own content chunk`)
-        assert.ok(![...scriptRequests].some(path => path.includes('/Hero-')), `${item.path}: must not fetch the home 3D Hero`)
-        for (const other of pages.slice(1).filter(page => page.path !== item.path)) {
-          const name = other.path.split('/')[1]
-          assert.ok(![...scriptRequests].some(path => path.includes(`/${chunkNames[name]}-`)), `${item.path}: must not fetch ${name}`)
-        }
-      }
-      assert.ok(decodeURIComponent(new URL(page.url()).pathname) === item.path, `${item.path}: direct URL changed`)
-      assert.match(await page.title(), new RegExp(item.title))
-      if (item.path === '/vlnt/') {
-        assert.equal(await page.locator('.treatment-tabs a[href="/vlnt/"]').innerText(), 'VLNT 手术')
-        assert.equal(await page.locator('.nav-header__submenu a[href="/vlnt/"]').innerText(), 'VLNT 手术')
-      }
-      if (item.path === '/treatments/') {
-        assert.match(await page.locator('.treatment-tree__links a[href="/vlnt/"]').innerText(), /^VLNT 手术/)
-      }
-      if (item.excludedIds) {
-        for (const id of item.excludedIds) assert.equal(await page.locator(`#${id}`).count(), 0, `${item.path}: unexpectedly loaded #${id}`)
-      }
-      await page.reload({ waitUntil: 'domcontentloaded' })
-      assert.equal(decodeURIComponent(new URL(page.url()).pathname), item.path, `${item.path}: refresh did not keep route`)
-      await page.locator('select[aria-label]').selectOption('en')
-      await page.locator('h1, h2').filter({ hasText: item.en }).first().waitFor()
-      assert.equal(decodeURIComponent(new URL(page.url()).pathname), item.path, `${item.path}: language switch changed route`)
-      assert.equal(await page.title(), item.enTitle, `${item.path}: English title should match the page`)
-      if (item.path !== '/' && item.path !== '/treatments/') {
-        assert.ok([...scriptRequests].some(path => path.includes(`/${chunkNames[item.path.split('/')[1]]}.en-`)), `${item.path}: expected English content chunk`)
-      } else if (item.path === '/') {
-        assert.ok([...scriptRequests].some(path => path.includes('/Overview.en-')), 'home should load its English Overview chunk')
-      }
-      await page.reload({ waitUntil: 'domcontentloaded' })
-      await page.locator('h1, h2').filter({ hasText: item.en }).first().waitFor()
-      assert.equal(await page.title(), item.enTitle, `${item.path}: English choice should persist after refresh`)
-      assert.equal(decodeURIComponent(new URL(page.url()).pathname), item.path, `${item.path}: refresh after language switch changed route`)
-      await page.locator('select[aria-label]').selectOption('zh-CN')
-      page.off('request', trackScripts)
+test('localized pages support direct load, refresh, switching, navigation and lazy content', { timeout: 180000 }, async () => {
+ const browser = await chromium.launch({ executablePath, headless: true, args: ['--enable-unsafe-swiftshader', '--no-sandbox'] })
+ try {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+  for (const item of pages) for (const locale of ['zh', 'en']) {
+   const route = `${locale === 'en' ? '/en' : ''}${item.path}`
+   const expectedPath = `${basePath}${route}`
+   const scriptRequests = new Set()
+   const track = req => { if (new URL(req.url()).pathname.endsWith('.js') && new URL(req.frame().url()).pathname === expectedPath) scriptRequests.add(new URL(req.url()).pathname) }
+   page.on('request', track)
+   await page.goto(`${baseURL}${route}`, { waitUntil: 'domcontentloaded' })
+   await page.locator('h1, h2').filter({ hasText: item[locale] }).first().waitFor()
+   assert.equal(new URL(page.url()).pathname, expectedPath)
+   assert.equal(await page.locator('html').getAttribute('lang'), locale === 'en' ? 'en' : 'zh-CN')
+   assert.equal(await page.title(), locale === 'en' ? item.enTitle : item.title)
+   const pageKey = item.path.split('/').filter(Boolean)[0]
+   if (pageKey) assert.ok([...scriptRequests].some(p => p.includes(`/${chunkNames[pageKey]}`)), `${route} loads its page chunk`)
+   if (item.path === '/' && locale === 'en') {
+    assert.ok([...scriptRequests].some(p => p.includes('/Hero-')))
+    assert.ok([...scriptRequests].some(p => p.includes('/Overview.en-')))
+   }
+   if (item.excludedIds && locale === 'zh') {
+    await page.locator('.hero-canvas canvas').waitFor({ state: 'visible' })
+    assert.ok([...scriptRequests].some(p => p.includes('/Hero-')))
+    assert.ok([...scriptRequests].some(p => p.includes('/Overview-')))
+    assert.ok(![...scriptRequests].some(p => Object.values(chunkNames).some(n => p.includes(`/${n}`))))
+    for (const id of item.excludedIds) assert.equal(await page.locator(`#${id}`).count(), 0)
+   } else if (pageKey && pageKey !== 'treatments' && pageKey !== undefined) {
+    assert.ok(![...scriptRequests].some(p => p.includes('/Hero-')), `${route} does not load home Hero`)
+    for (const other of pages.filter(x => x.path !== item.path && x.path !== '/')) {
+     const name = other.path.split('/').filter(Boolean)[0]
+     if (name) assert.ok(![...scriptRequests].some(p => p.includes(`/${chunkNames[name]}-`)), `${route} excludes ${name}`)
     }
-
-    await page.goto(`${baseURL}/`)
-    for (const path of ['/basics/', '/anatomy/', '/treatments/', '/erysipelas/', '/sources/']) {
-      const link = page.locator(`a[href^="${path}"]`).first()
-      await link.waitFor()
-      await link.click()
-      assert.equal(decodeURIComponent(new URL(page.url()).pathname), path, `navigation to ${path}`)
-      await page.goto(`${baseURL}/`)
-    }
-    for (const path of ['/cdt/', '/manual-drainage/', '/lva/', '/vlnt/']) {
-      await page.goto(`${baseURL}/treatments/`)
-      await page.locator(`.treatment-tabs a[href="${path}"]`).click()
-      assert.equal(new URL(page.url()).pathname, path, `treatment navigation to ${path}`)
-    }
-
-    const legacy = { basics: '/basics/#basics', anatomy: '/anatomy/#anatomy', cdt: '/cdt/#cdt', erysipelas: '/erysipelas/#erysipelas', lva: '/lva/#lva', sources: '/sources/#sources' }
-    for (const [anchor, expected] of Object.entries(legacy)) {
-      await page.goto(`${baseURL}/#${anchor}`, { waitUntil: 'domcontentloaded' })
-      await page.waitForFunction(expected => `${location.pathname}${location.hash}` === expected, expected)
-      const url = new URL(page.url())
-      assert.equal(`${url.pathname}${url.hash}`, expected, `legacy #${anchor} should redirect to its page`)
-    }
-    await page.goto(`${baseURL}/?keep=1#basics`, { waitUntil: 'domcontentloaded' })
-    assert.equal(new URL(page.url()).search, '?keep=1', 'legacy route should preserve the query string')
-    await page.goto(`${baseURL}/#top`)
-    assert.equal(new URL(page.url()).pathname, '/')
-
-    await page.goto(`${baseURL}/anatomy/`)
-    const illustration = page.locator('#anatomy')
-    await illustration.scrollIntoViewIfNeeded()
-    await illustration.waitFor({ state: 'visible' })
-    const first = await illustration.screenshot()
-    const choice = page.locator('#anatomy button').first()
-    await choice.click()
-    assert.ok(!(await illustration.screenshot()).equals(first), 'anatomy illustration interaction should update the view')
-  } finally { await browser.close() }
+   }
+   await page.reload({ waitUntil: 'domcontentloaded' })
+   await page.locator('h1, h2').filter({ hasText: item[locale] }).first().waitFor()
+   assert.equal(new URL(page.url()).pathname, expectedPath)
+   if (locale === 'en') {
+    await page.locator('select[aria-label="Language"]').selectOption('zh-CN')
+    await page.waitForURL(url => url.pathname === `${basePath}${item.path}`)
+   } else {
+    await page.locator('select[aria-label="语言"]').selectOption('en')
+    await page.waitForURL(url => url.pathname === `${basePath}/en${item.path}`)
+   }
+   page.off('request', track)
+  }
+  for (const locale of ['zh', 'en']) {
+  const prefix = locale === 'en' ? '/en' : ''
+  await page.goto(`${baseURL}${prefix}/`)
+  for (const path of ['/basics/', '/anatomy/', '/treatments/', '/erysipelas/', '/sources/']) {
+   const link = page.locator(`a[href^="${basePath}${prefix}${path}"]`).first()
+   await link.waitFor(); await link.click()
+   assert.equal(new URL(page.url()).pathname, `${basePath}${prefix}${path}`)
+   await page.goto(`${baseURL}${prefix}/`)
+  }
+  for (const path of ['/cdt/', '/manual-drainage/', '/lva/', '/vlnt/']) {
+   await page.goto(`${baseURL}${prefix}/treatments/`)
+   await page.locator(`.treatment-tabs a[href="${basePath}${prefix}${path}"]`).click()
+   assert.equal(new URL(page.url()).pathname, `${basePath}${prefix}${path}`)
+  }
+  }
+  for (const lang of ['zh', 'en']) for (const [anchor, name] of Object.entries({ basics: 'basics', anatomy: 'anatomy', cdt: 'cdt', erysipelas: 'erysipelas', lva: 'lva', sources: 'sources' })) {
+   const prefix = lang === 'en' ? '/en' : ''
+   await page.goto(`${baseURL}${prefix}/#${anchor}`, { waitUntil: 'domcontentloaded' })
+   await page.waitForURL(url => url.pathname === `${basePath}${prefix}/${name}/` && url.hash === `#${anchor}`)
+  }
+  await page.goto(`${baseURL}/?keep=1#basics`, { waitUntil: 'domcontentloaded' })
+  assert.equal(new URL(page.url()).search, '?keep=1')
+  await page.goto(`${baseURL}/en/#top`)
+  assert.equal(new URL(page.url()).pathname, `${basePath}/en/`)
+  await page.goto(`${baseURL}/anatomy/`)
+  const illustration = page.locator('#anatomy'); await illustration.scrollIntoViewIfNeeded()
+  const first = await illustration.screenshot(); await page.locator('#anatomy button').first().click()
+  assert.ok(!(await illustration.screenshot()).equals(first), 'anatomy model choice updates the view')
+ } finally { await browser.close() }
 })

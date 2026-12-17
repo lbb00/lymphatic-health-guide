@@ -5,7 +5,7 @@
       const legacyPages = { basics: 'basics', anatomy: 'anatomy', cdt: 'cdt', erysipelas: 'erysipelas', lva: 'lva', sources: 'sources' }
       function redirectLegacyHash() {
         const legacyAnchor = location.hash.slice(1)
-        if (Object.hasOwn(legacyPages, legacyAnchor)) location.replace(`/${legacyPages[legacyAnchor]}/${location.search}${location.hash}`)
+        if (Object.hasOwn(legacyPages, legacyAnchor)) { const base = '%BASE_URL%'; const language = location.pathname.includes('/en/') ? 'en/' : ''; location.replace(`${base}${language}${legacyPages[legacyAnchor]}/${location.search}${location.hash}`) }
       }
       redirectLegacyHash()
       window.addEventListener('hashchange', redirectLegacyHash)

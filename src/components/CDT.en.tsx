@@ -1,3 +1,4 @@
+import { sitePath } from '../sitePath'
 import type { ReactNode } from 'react'
 import { Section } from './ui'
 import CdtEvidence from './CdtEvidence'
@@ -34,7 +35,7 @@ export default function CDTEnglish() {
       <p><strong>Selected after assessment:</strong> Manual drainage may be part of CDT; intermittent pneumatic compression and other options may be considered according to the person's condition and available resources. Evidence differs by cause and treatment phase. <a href="https://isl.arizona.edu/sites/default/files/2024-11/THE-DIAGNOSIS-AND-TREATMENT-OF-PERIPHERAL-LYMPHEDEMA-2023-CONSENSUS-DOCUMENT-OF-THE-INTERNATIONAL-SOCIETY-OF-LYMPHOLOGY.pdf" target="_blank" rel="noreferrer">ISL 2023</a></p>
       <p><strong>Surgical assessment:</strong> Some people may discuss surgery after imaging and specialist assessment; postoperative care still needs to be considered alongside conservative treatment. <a href="https://pubmed.ncbi.nlm.nih.gov/42805258/" target="_blank" rel="noreferrer">WSRM 2026</a></p>
     </div>
-    <div className="grid grid-5">{components.map(c => <div className="cdt-card" key={c.num}><span className="cdt-num">{c.num}</span><h4>{c.title}</h4><p>{c.text} <a href={c.source} target="_blank" rel="noreferrer">{c.sourceLabel}</a></p>{c.num === '01' && <a href={`${import.meta.env.BASE_URL}manual-drainage/`}>Manual drainage and self-care guide →</a>}</div>)}</div>
+    <div className="grid grid-5">{components.map(c => <div className="cdt-card" key={c.num}><span className="cdt-num">{c.num}</span><h4>{c.title}</h4><p>{c.text} <a href={c.source} target="_blank" rel="noreferrer">{c.sourceLabel}</a></p>{c.num === '01' && <a href={sitePath('/manual-drainage/')}>Manual drainage and self-care guide →</a>}</div>)}</div>
     <CdtEvidence language="en" />
     <div className="grid grid-2 mt-lg">
       <div className="panel"><h3>Compression garment classes and use</h3><CompressionStandards language="en" />

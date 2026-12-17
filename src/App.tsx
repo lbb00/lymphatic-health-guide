@@ -47,7 +47,8 @@ function Page({ page }: { page: string }) {
 }
 
 export default function App() {
-  const pagePath = window.location.pathname.replace(import.meta.env.BASE_URL, '/')
+  const relativePath = window.location.pathname.slice(import.meta.env.BASE_URL.length)
+  const pagePath = relativePath.startsWith('en/') ? relativePath.slice(3) : relativePath
   const page = pagePath.split('/').filter(Boolean)[0] || 'home'
   const titles = pageTitles[page] || pageTitles.home
   return <LocaleProvider pageTitle={titles}><Page page={pageTitles[page] ? page : 'home'} /></LocaleProvider>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      const legacyPages = { basics: 'basics', anatomy: 'anatomy', cdt: 'cdt', erysipelas: 'erysipelas', lva: 'lva', sources: 'sources' }
+      function redirectLegacyHash() {
+        const legacyAnchor = location.hash.slice(1)
+        if (Object.hasOwn(legacyPages, legacyAnchor)) location.replace(`%BASE_URL%en/${legacyPages[legacyAnchor]}/${location.search}${location.hash}`)
+      }
+      redirectLegacyHash()
+      window.addEventListener('hashchange', redirectLegacyHash)
+    </script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="淋巴水肿患者与家属科普指南：认识淋巴系统、综合消肿治疗（CDT）与日常护理、丹毒识别与预防、LVA 手术的证据与决策要点。"
+    />
+    <title>Lymphedema · Lymphedema Guide</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
