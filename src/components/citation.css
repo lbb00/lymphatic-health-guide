@@ -1,0 +1,22 @@
+.inline-citation,
+.clinical-inline-citation,
+#cdt a:not([href^="/"]):not(.sld-source-link):not(.sld-other-routes a),
+#manual-drainage .sld-tutorial a:not([href^="#"]):not(.sld-source-link):not(.sld-other-routes a) {
+  display: inline;
+  margin-inline-start: 0.12em;
+  color: #147d77;
+  font-size: 0.72em;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  vertical-align: super;
+  line-height: 0;
+}
+
+.inline-citation:focus-visible,
+.clinical-inline-citation:focus-visible,
+#cdt a:not([href^="/"]):not(.sld-source-link):not(.sld-other-routes a):focus-visible,
+#manual-drainage .sld-tutorial a:not([href^="#"]):not(.sld-source-link):not(.sld-other-routes a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

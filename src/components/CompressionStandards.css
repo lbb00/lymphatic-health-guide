@@ -1,0 +1,9 @@
+.compression-standards { margin-block: 1rem 1.25rem; }
+.compression-standards__tabs { display: flex; flex-wrap: wrap; gap: .35rem; border-bottom: 1px solid var(--line, #d7dfe0); }
+.compression-standards__tabs [role="tab"] { appearance: none; border: 0; border-bottom: 2px solid transparent; background: transparent; color: inherit; cursor: pointer; padding: .65rem .85rem; font: inherit; }
+.compression-standards__tabs [role="tab"][aria-selected="true"] { border-bottom-color: var(--teal, #16796f); color: var(--teal, #16796f); }
+.compression-standards__tabs [role="tab"]:focus-visible, .compression-standards__panel:focus-visible { outline: 2px solid var(--teal, #16796f); outline-offset: 2px; }
+.compression-standards__panel { padding-top: .75rem; }
+.compression-standards__panel > p:first-child { margin-top: 0; }
+.compression-standards__caution { margin-bottom: .5rem; font-weight: 600; }
+@media (max-width: 540px) { .compression-standards__tabs { display: grid; grid-template-columns: 1fr 1fr; } .compression-standards__tabs [role="tab"] { padding-inline: .35rem; font-size: .92rem; } }

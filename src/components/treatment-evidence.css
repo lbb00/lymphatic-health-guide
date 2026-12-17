@@ -1,0 +1,32 @@
+.te-role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.te-role-grid article { min-width: 0; padding: 1rem 1.1rem; border-top: 2px solid #537d8a; background: #fff; }
+.te-role-grid h3, .te-risk h3 { margin: 0 0 .45rem; color: #203b49; font-size: 1rem; }
+.te-role-grid p, .te-risk p { margin: 0; color: #435660; font-size: .9rem; line-height: 1.65; }
+.te-role-grid a { display: inline-block; margin-top: .55rem; color: #147d77; font-size: .85rem; font-weight: 650; text-underline-offset: 2px; }
+.te-cite { margin-inline-start: .12em; font-size: .72em; line-height: 0; vertical-align: super; }
+.te-cite a { color: #147d77; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.te-cite a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.te-evidence { min-width: 0; margin: 1.6rem 0; padding: 1rem 0; border-top: 2px solid #203b49; border-bottom: 1px solid #d8e0e5; }
+.te-evidence figcaption > span { color: #647882; font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.te-evidence figcaption h3 { margin: .25rem 0; color: #203b49; font-size: 1.05rem; }
+.te-evidence figcaption p { margin: 0; color: #52656f; font-size: .86rem; }
+.te-chart { width: 100%; height: 180px; margin: .8rem 0 .4rem; }
+.te-chart-note, .te-limit { margin: .5rem 0; color: #435660; font-size: .84rem; line-height: 1.65; }
+.te-limit { color: #657680; }
+.te-risk { margin: 1.5rem 0; padding-top: .9rem; border-top: 1px solid #d8e0e5; }
+.te-risk p + p { margin-top: .75rem; }
+.cdt-evidence__shared { margin: .8rem 0 .25rem; padding-inline-start: .7rem; border-inline-start: 2px solid #537d8a; color: #435660; font-size: .84rem; line-height: 1.6; }
+.cdt-evidence__chart { height: 224px; }
+.cdt-evidence__axis-label { margin: .7rem 0 0; color: #52656f; font-size: .84rem; }
+.cdt-evidence__source { margin: .35rem 0 0; color: #61737c; font-size: .76rem; }
+.cdt-evidence__source a { color: #147d77; text-underline-offset: 2px; }
+.cdt-evidence__details { margin: .55rem 0; color: #657680; font-size: .8rem; line-height: 1.6; }
+.cdt-evidence__details summary { width: fit-content; color: #147d77; cursor: pointer; text-underline-offset: 2px; }
+.cdt-evidence__details p { margin: .4rem 0 0; max-width: 72ch; }
+@media (max-width: 620px) {
+  .te-role-grid { grid-template-columns: 1fr; gap: .65rem; }
+  .te-role-grid article { padding: .8rem .9rem; }
+  .te-chart { margin-inline: -.25rem; width: calc(100% + .5rem); }
+  .cdt-evidence__chart { height: 238px; }
+  .te-evidence { padding-block: .8rem; }
+}

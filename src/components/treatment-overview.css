@@ -1,0 +1,8 @@
+.treatment-tree-note, .treatment-tree-foot { color: var(--muted); font-size: .88rem; }
+.treatment-tree { list-style: none; position: relative; margin: 1.4rem 0 1rem; padding: 0; counter-reset: pathway; border-top: 1px solid var(--line); }
+.treatment-tree::before { content: ''; position: absolute; left: .75rem; top: 2.6rem; bottom: 2.8rem; border-left: 1px solid var(--line); }
+.treatment-tree li { counter-increment: pathway; display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.treatment-tree li::before { content: '0' counter(pathway); z-index: 1; align-self: start; grid-row: 1 / span 3; width: 1.5rem; background: var(--bg); font: 1rem/1.6 monospace; color: var(--teal); }
+.treatment-tree p { margin: .35rem 0; }
+.treatment-tree__links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: .35rem; padding-left: .85rem; border-left: 1px solid var(--line); }
+.treatment-tree__links a { text-decoration-thickness: 1px; text-underline-offset: .2em; }

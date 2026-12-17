@@ -1,0 +1,103 @@
+.clinical-chart-stack { margin: 1.25rem 0 2rem; }
+.clinical-chart {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--navy, #14364d);
+  border-bottom: 1px solid var(--line, #d8e0e5);
+  background: transparent;
+  color: var(--ink, #22313a);
+}
+.chart-heading { padding: .8rem 0 .65rem; border-bottom: 1px solid var(--line, #d8e0e5); }
+.chart-kicker { display: block; margin-bottom: .15rem; color: var(--muted, #5c7180); font-size: .68rem; font-weight: 700; letter-spacing: .11em; line-height: 1.4; }
+.clinical-chart__title { display: block; margin: 0; font-size: 1.1rem; line-height: 1.4; font-weight: 700; }
+.chart-reference { display: inline; margin-inline-start: .12em; color: var(--link, #0a5f9e); font-size: .72em; font-weight: 650; line-height: 0; text-decoration: underline; text-underline-offset: 2px; vertical-align: super; white-space: nowrap; }
+.chart-reference:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.stage-chart__list { margin: 0; padding: 0; list-style: none; counter-reset: stage; }
+.stage-chart__item { display: grid; grid-template-columns: minmax(5.2rem, .72fr) minmax(0, 2fr); gap: .4rem .75rem; align-items: start; padding: .78rem .1rem; border-bottom: 1px solid var(--line-light, #e7edf0); }
+.stage-chart__number { color: var(--navy, #14364d); font-family: Georgia, 'Times New Roman', serif; font-size: 1.08rem; font-weight: 700; line-height: 1.3; }
+.stage-chart__description strong { display: block; font-size: .93rem; line-height: 1.4; }
+.stage-chart__description p { margin: .12rem 0 0; color: #4d5d66; font-size: .87rem; line-height: 1.5; }
+.stage-chart__tabs { display: flex; gap: .35rem; padding: .65rem 0 .4rem; }
+.stage-chart__tabs button { min-height: 2.2rem; padding: .35rem .7rem; border: 1px solid var(--line, #d8e0e5); border-radius: 2px; background: transparent; color: var(--ink, #22313a); font: inherit; font-size: .8rem; cursor: pointer; }
+.stage-chart__tabs button[aria-pressed="true"] { border-color: var(--navy, #14364d); background: var(--navy, #14364d); color: #fff; }
+.stage-chart__tabs button:focus-visible { outline: 2px solid var(--link, #0a5f9e); outline-offset: 2px; }
+.chart-footnote { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding: .7rem 0; }
+.chart-footnote p { margin: 0; color: #596973; font-size: .79rem; line-height: 1.5; }
+.chart-footnote__label { display: inline-block; margin-inline-end: .42rem; color: var(--navy, #14364d); font-size: .7rem; font-weight: 700; letter-spacing: .03em; }
+.cause-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 0 0 1rem; }
+.cause-types > div { min-width: 0; padding: .7rem; border-inline-start: 2px solid var(--navy, #14364d); background: #fff; }
+.cause-types strong, .treatment-levels strong { color: var(--navy, #14364d); font-size: .9rem; }
+.cause-types p, .treatment-levels p { margin: .25rem 0 0; color: #4d5d66; font-size: .84rem; line-height: 1.55; }
+.cause-subheading { margin: .4rem 0 .65rem; color: #596973; font-size: .78rem; font-weight: 650; }
+.treatment-levels > .grid { row-gap: 1rem; }
+.treatment-levels .grid > div { min-width: 0; padding-inline-start: .75rem; border-inline-start: 2px solid #d8e0e5; }
+.treatment-levels a { white-space: nowrap; }
+
+.lva-chart { border-bottom: 0; }
+.evidence-chart-section { display: grid; grid-template-columns: minmax(12rem, .78fr) minmax(0, 1.5fr); gap: .3rem 1.25rem; padding: .85rem 0; border-bottom: 1px solid var(--line, #d8e0e5); }
+.evidence-chart__heading { grid-row: span 2; }
+.evidence-chart__index { display: block; margin-bottom: .16rem; color: #82909a; font-family: Georgia, 'Times New Roman', serif; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.evidence-chart__heading h4 { margin: 0; color: var(--ink, #22313a); font-size: .94rem; line-height: 1.45; }
+.evidence-chart__heading p { margin: .3rem 0 0; color: #596973; font-size: .8rem; line-height: 1.5; }
+.dot-plot, .range-chart, .forest-plot { min-width: 0; max-width: 760px; align-self: center; }
+.dot-plot__axis { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr) 5rem; gap: .55rem; color: #667680; font-size: .68rem; font-variant-numeric: tabular-nums; }
+.dot-plot__axis-line { display: flex; grid-column: 2; justify-content: space-between; }
+.dot-plot__row { display: grid; grid-template-columns: 4.4rem minmax(3rem, 1fr) 5rem; gap: .55rem; align-items: center; margin: .55rem 0; font-size: .82rem; }
+.dot-plot__track { position: relative; display: block; height: 1.35rem; background: repeating-linear-gradient(to right, transparent 0, transparent calc(25% - 1px), #dce3e7 calc(25% - 1px), #dce3e7 25%); border-bottom: 1px solid #98a8b0; }
+.dot-plot__row strong { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dot-plot__row small { color: #596973; font-size: .9em; font-weight: 500; }
+
+.range-chart__axis { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(90px, 2.2fr) minmax(92px, auto); gap: .75rem; color: #667680; font-size: .68rem; font-variant-numeric: tabular-nums; }
+.range-chart__axis-line { display: flex; grid-column: 2; justify-content: space-between; }
+.range-chart__row { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(90px, 2.2fr) minmax(92px, auto); align-items: center; gap: .75rem; margin: .55rem 0; font-size: .82rem; }
+.range-chart__track { position: relative; display: block; height: .8rem; overflow: hidden; background: repeating-linear-gradient(to right, transparent 0, transparent calc(25% - 1px), #dce3e7 calc(25% - 1px), #dce3e7 25%); border-bottom: 1px solid #98a8b0; }
+.range-chart__chart { position: absolute; inset: 0; display: block; }
+.range-chart__row strong { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.chart-note { grid-column: 2; margin: 0; color: #596973; font-size: .79rem; line-height: 1.5; }
+.chart-source { grid-column: 2; display: flex; align-items: baseline; gap: .32rem; margin: .1rem 0 0; color: #596973; font-size: .75rem; line-height: 1.35; }
+.chart-source span { font-variant-numeric: tabular-nums; }
+
+.forest-plot { width: 100%; }
+.forest-plot__axis { position: relative; height: 1rem; color: #667680; font-size: .68rem; font-variant-numeric: tabular-nums; }
+.forest-plot__axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.forest-plot__axis span:first-child { left: 0; transform: none; }
+.forest-plot__axis span:nth-child(2) { left: 33.333%; }
+.forest-plot__axis span:nth-child(3) { left: 66.666%; }
+.forest-plot__axis span:last-child { left: 100%; transform: translateX(-100%); }
+.forest-plot__track { position: relative; height: 1.7rem; border-bottom: 1px solid #98a8b0; background: repeating-linear-gradient(to right, transparent 0, transparent calc(33.333% - 1px), #e2e8eb calc(33.333% - 1px), #e2e8eb 33.333%); }
+.forest-plot__zero { pointer-events: none; }
+.forest-plot__labels { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: .25rem; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.forest-plot__labels strong { font-weight: 650; }
+.forest-plot__labels span:last-child { text-align: right; }
+.forest-plot__caption { margin: .2rem 0 0; color: #667680; font-size: .68rem; }
+.chart-note--last { margin: .7rem 0 .25rem; }
+.lva-chart > .chart-footnote__label { margin: .2rem 0 .6rem; color: #596973; font-size: .78rem; font-weight: 400; }
+.clinical-chart a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media (max-width: 700px) {
+  .stage-chart__item { grid-template-columns: minmax(4.1rem, .55fr) minmax(0, 2fr); gap: .35rem .55rem; }
+  .chart-footnote { grid-template-columns: 1fr; gap: .45rem; }
+  .evidence-chart-section { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .evidence-chart__heading { grid-row: auto; }
+  .chart-note, .chart-source { grid-column: 1; }
+  .cause-types { gap: .5rem; }
+}
+@media (max-width: 420px) {
+  .stage-chart__item { grid-template-columns: 4.2rem minmax(0, 1fr); gap: .25rem .45rem; }
+  .stage-chart__description p { font-size: .83rem; }
+  .dot-plot__axis, .dot-plot__row { grid-template-columns: 3.8rem minmax(0, 1fr) 4.7rem; gap: .4rem; }
+  .dot-plot__axis { font-size: .62rem; }
+  .dot-plot__row { font-size: .78rem; }
+  .dot-plot__axis-line { grid-column: 2; }
+  .range-chart__axis, .range-chart__row { grid-template-columns: 1fr auto; gap: .25rem .6rem; }
+  .range-chart__axis-line { grid-column: 1 / -1; grid-row: 2; }
+  .range-chart__axis-line span:first-child { justify-self: start; }
+  .range-chart__axis-line span:last-child { justify-self: end; }
+  .range-chart__row .range-chart__track { grid-column: 1 / -1; grid-row: 2; }
+  .range-chart__row strong { grid-column: 2; grid-row: 1; }
+  .range-chart__row > span:first-child { grid-column: 1; grid-row: 1; }
+  .forest-plot__axis { font-size: .62rem; }
+  .forest-plot__labels { font-size: .68rem; }
+  .cause-types { grid-template-columns: 1fr; }
+}

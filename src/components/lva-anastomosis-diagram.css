@@ -1,0 +1,51 @@
+.lva-anastomosis {
+  margin: 1.5rem 0 2rem;
+  padding: .9rem 0 .65rem;
+  border-top: 2px solid var(--navy, #14364d);
+  border-bottom: 1px solid var(--line, #d8e0e5);
+  color: var(--ink, #22313a);
+}
+.lva-anastomosis__header { display: flex; justify-content: space-between; align-items: end; padding-bottom: .6rem; border-bottom: 1px solid var(--line, #d8e0e5); }
+.lva-anastomosis__header h3 { margin: .1rem 0 0; font-size: 1.05rem; }
+.lva-anastomosis__eyebrow { display: block; color: var(--muted, #5c7180); font-size: .72rem; line-height: 1.4; letter-spacing: .03em; }
+.lva-anastomosis__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lva-technique { min-width: 0; padding: .75rem .9rem .25rem 0; }
+.lva-technique + .lva-technique { padding-right: 0; padding-left: .9rem; border-left: 1px solid var(--line, #d8e0e5); }
+.lva-technique h4 { margin: 0; font-size: .95rem; }
+.lva-technique__detail { min-height: 2.8em; margin: .18rem 0 0; color: #596973; font-size: .79rem; line-height: 1.45; }
+.lva-technique__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.lva-technique__lymphatic { fill: none; stroke: #a8d8d2; stroke-width: 20; stroke-linecap: round; }
+.lva-technique__vein { fill: none; stroke: #e9b7b7; stroke-width: 22; stroke-linecap: round; }
+.lva-technique__flow { fill: none; stroke-width: 3; stroke-linecap: round; }
+.lva-technique__flow--lymph { stroke: #0f6f66; }
+.lva-technique__flow--vein { stroke: #a23434; }
+.lva-technique__lymph-arrow { fill: #0f6f66; }
+.lva-technique__vein-arrow { fill: #a23434; }
+.lva-technique__junction { fill: #fff; stroke: var(--navy, #14364d); stroke-width: 3; }
+.lva-technique__leader { fill: none; stroke: #75858e; stroke-width: 1; }
+.lva-technique__label { fill: var(--ink, #22313a); font-family: inherit; font-size: 12px; }
+.lva-technique__minor { fill: #596973; font-family: inherit; font-size: 10px; }
+.lva-anastomosis__sources { margin: .1rem 0 0; color: #596973; font-size: .76rem; line-height: 1.4; }
+.lva-anastomosis__sources a { display: inline; margin-inline-start: .15em; color: var(--link, #0a5f9e); font-size: .76em; line-height: 0; text-decoration: underline; vertical-align: super; }
+.lva-anastomosis__sources a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.lva-operative-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; margin-top: 1rem; }
+.lva-operative-gallery__heading, .lva-operative-gallery__note { grid-column: 1 / -1; }
+.lva-operative-gallery__heading { margin: .25rem 0 -.8rem; font-size: .96rem; }
+.lva-operative-gallery__note { margin: 0; color: #596973; font-size: .76rem; line-height: 1.45; }
+.lva-operative-figure { min-width: 0; margin: 0; padding-top: .7rem; border-top: 1px solid var(--line, #d8e0e5); }
+.lva-operative-figure h5 { margin: 0 0 .45rem; font-size: .86rem; line-height: 1.35; }
+.lva-operative-figure img { display: block; width: 100%; max-width: 550px; height: auto; border: 1px solid var(--line, #d8e0e5); }
+.lva-operative-figure figcaption { margin-top: .45rem; color: #465761; font-size: .78rem; line-height: 1.5; }
+.lva-operative-figure figcaption p { margin: .2rem 0; }
+.lva-operative-figure__credit { font-size: .73rem; }
+.lva-operative-figure a { color: var(--link, #0a5f9e); text-decoration: underline; text-underline-offset: .12em; }
+.lva-operative-figure a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media (max-width: 700px) {
+  .lva-anastomosis__grid { grid-template-columns: 1fr; }
+  .lva-operative-gallery { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .lva-technique { padding: .7rem 0 .4rem; }
+  .lva-technique + .lva-technique { padding: .75rem 0 .35rem; border-top: 1px solid var(--line, #d8e0e5); border-left: 0; }
+  .lva-technique__detail { min-height: 0; }
+  .lva-technique__svg { max-width: 420px; margin-inline: auto; }
+}
